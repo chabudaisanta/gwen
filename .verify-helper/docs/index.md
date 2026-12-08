@@ -100,6 +100,7 @@ Chaby(https://x.com/chbdi)の競技プログラミング用 C++23 ライブラ�
 - [Bit Vector (bit_vector.hpp)](include/gwen/ds/bit_vector.hpp)
 - [Trie木 (trie.hpp)](include/gwen/ds/trie.hpp)
 - [FastSet (fast_set.hpp)](include/gwen/ds/fast_set.hpp)
+- [区間集合 (interval_set.hpp)](include/gwen/ds/interval_set.hpp)
 - [Deque (deque.hpp)](include/gwen/ds/deque.hpp)
 - [TransformableMatrix (transformable_matrix.hpp)](include/gwen/ds/transformable_matrix.hpp)
 
