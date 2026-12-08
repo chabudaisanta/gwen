@@ -109,6 +109,7 @@ Chaby(https://x.com/chbdi)の競技プログラミング用 C++23 ライブラ�
 - [エッジ (edge.hpp)](include/gwen/graph/edge.hpp)
 - [単一始点最短経路 (dijkstra.hpp)](include/gwen/graph/dijkstra.hpp)
 - [負辺付き単一始点最短経路 (bellman_ford.hpp)](include/gwen/graph/bellman_ford.hpp)
+- [全点対最短経路 (report_and_run.hpp)](include/gwen/graph/report_and_run.hpp)
 - [Lowlink・関節点・橋・頂点二重連結成分 (lowlink.hpp)](include/gwen/graph/lowlink.hpp)
 - [HL分解 (hld.hpp)](include/gwen/graph/hld.hpp)
 - [全方位木 DP (rerooting.hpp)](include/gwen/graph/rerooting.hpp)

@@ -36,7 +36,7 @@ constexpr i128 bellman_ford_inf = i128{1} << 120;
 template <graph G> std::vector<BellmanFordEdge> bellman_ford_edges(const G& g, bool reverse = false) {
     std::vector<BellmanFordEdge> edges;
     for (i32 u = 0; u < g.size(); ++u) {
-        for (const auto& e : g.edges(u)) {
+        for (const typename G::edge_type& e : g.edges(u)) {
             if (reverse)
                 edges.push_back({e.v, u, static_cast<i128>(e.w)});
             else
