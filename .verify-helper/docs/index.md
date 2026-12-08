@@ -31,6 +31,7 @@ Chaby(https://x.com/chbdi)の競技プログラミング用 C++23 ライブラ�
 ### 数学 (Math)
 - [素数・素因数分解・メビウス関数 (prime.hpp)](include/gwen/math/prime.hpp)
 - [順列・組合せ (combination.hpp)](include/gwen/math/combination.hpp)
+- [任意 mod 二項係数 (arbitrary_mod_binomial.hpp)](include/gwen/math/arbitrary_mod_binomial.hpp)
 - [行列 (matrix.hpp)](include/gwen/math/matrix.hpp)
 - [形式的冪級数 (formal_power_series.hpp)](include/gwen/math/formal_power_series.hpp)
 - [998244353用内部NTT (internal/ntt998.hpp)](include/gwen/math/internal/ntt998.hpp)

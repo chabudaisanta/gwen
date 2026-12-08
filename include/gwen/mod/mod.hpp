@@ -15,7 +15,7 @@ namespace gwen {
  * @param m 法（デフォルト: 998244353）
  * @return $x^n \bmod m$
  */
-i64 pow_mod(i64 x, i64 n, i64 m = 998244353) {
+inline i64 pow_mod(i64 x, i64 n, i64 m = 998244353) {
     if (x == 0) return (n ? 0 : 1);
     x %= m;
     i64 res = 1;
@@ -35,7 +35,7 @@ i64 pow_mod(i64 x, i64 n, i64 m = 998244353) {
  * @pre $a \ne 0$
  * @return $a^{-1} \bmod m$
  */
-i64 inv_mod(i64 a, i64 m = 998244353) {
+inline i64 inv_mod(i64 a, i64 m = 998244353) {
     assert(a != 0 && "inv_mod(0, m): inverse does not exist");
     i64 b = m, u = 1, v = 0;
     while (b) {
@@ -58,7 +58,7 @@ i64 inv_mod(i64 a, i64 m = 998244353) {
  * @pre $\gcd(a, m) = 1$
  * @return $a^{-1} \bmod m$
  */
-u64 inv_mod_64(u64 a, u64 m) {
+inline u64 inv_mod_64(u64 a, u64 m) {
     i128 s = m, t = a;
     i128 x = 0, y = 1;
 
