@@ -125,6 +125,34 @@ public:
     }
 };
 
+/**
+ * @brief エラトステネスの篩でメビウス関数の値を前計算します。
+ * @param n 前計算する最大値
+ * @pre `0 <= n`
+ * @return 添字 `1` から `n` にメビウス関数の値を格納した `n + 1` 要素の配列。添字 `0` は `0`。
+ */
+inline std::vector<i32> mobius_table(i32 n) {
+    assert(n >= 0);
+    const usize size = static_cast<usize>(n) + 1;
+    std::vector<i32> mu(size, 1);
+    std::vector<bool> is_composite(size, false);
+    mu[0] = 0;
+
+    for (i64 p = 2; p <= n; ++p) {
+        if (is_composite[p]) continue;
+        mu[p] = -1;
+        for (i64 multiple = 2 * p; multiple <= n; multiple += p) {
+            is_composite[multiple] = true;
+            mu[multiple] = -mu[multiple];
+        }
+        const i64 square = p * p;
+        for (i64 multiple = square; multiple <= n; multiple += square) {
+            mu[multiple] = 0;
+        }
+    }
+    return mu;
+}
+
 namespace internal {
 inline bool miller_rabin(u64 n, const std::vector<u64>& bases) {
     if (n <= 1) return false;

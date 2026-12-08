@@ -29,7 +29,7 @@ Chaby(https://x.com/chbdi)の競技プログラミング用 C++23 ライブラ�
 - [ノードプール (node_pool.hpp)](include/gwen/utils/node_pool.hpp)
 
 ### 数学 (Math)
-- [素数・素因数分解 (prime.hpp)](include/gwen/math/prime.hpp)
+- [素数・素因数分解・メビウス関数 (prime.hpp)](include/gwen/math/prime.hpp)
 - [順列・組合せ (combination.hpp)](include/gwen/math/combination.hpp)
 - [行列 (matrix.hpp)](include/gwen/math/matrix.hpp)
 - [形式的冪級数 (formal_power_series.hpp)](include/gwen/math/formal_power_series.hpp)

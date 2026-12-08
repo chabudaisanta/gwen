@@ -40,6 +40,27 @@ TEST(PrimeTest, LinearLpfTable) {
     EXPECT_EQ(table.factorize(100), (std::vector<i32>{2, 2, 5, 5}));
 }
 
+TEST(PrimeTest, MobiusTableSmall) {
+    EXPECT_EQ(mobius_table(0), (std::vector<i32>{0}));
+    EXPECT_EQ(mobius_table(1), (std::vector<i32>{0, 1}));
+    EXPECT_EQ(mobius_table(12), (std::vector<i32>{0, 1, -1, -1, 0, -1, 1, -1, 0, 0, 1, -1, 0}));
+}
+
+TEST(PrimeTest, MobiusTableDivisorSum) {
+    constexpr i32 n = 1000;
+    const auto mu = mobius_table(n);
+    std::vector<i32> divisor_sums(n + 1);
+    for (i32 divisor = 1; divisor <= n; ++divisor) {
+        for (i32 multiple = divisor; multiple <= n; multiple += divisor) {
+            divisor_sums[multiple] += mu[divisor];
+        }
+    }
+    EXPECT_EQ(divisor_sums[1], 1);
+    for (i32 x = 2; x <= n; ++x) {
+        EXPECT_EQ(divisor_sums[x], 0) << "x = " << x;
+    }
+}
+
 TEST(PrimeTest, IsPrimeLarge) {
     EXPECT_FALSE(is_prime(0));
     EXPECT_FALSE(is_prime(1));
