@@ -29,6 +29,7 @@ Chaby(https://x.com/chbdi)の競技プログラミング用 C++23 ライブラ�
 - [ノードプール (node_pool.hpp)](include/gwen/utils/node_pool.hpp)
 
 ### 数学 (Math)
+- [ビット集合のゼータ変換・メビウス変換 (subset_transform.hpp)](include/gwen/math/subset_transform.hpp)
 - [素数・素因数分解・メビウス関数 (prime.hpp)](include/gwen/math/prime.hpp)
 - [順列・組合せ (combination.hpp)](include/gwen/math/combination.hpp)
 - [任意 mod 二項係数 (arbitrary_mod_binomial.hpp)](include/gwen/math/arbitrary_mod_binomial.hpp)
