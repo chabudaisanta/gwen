@@ -113,6 +113,8 @@ Chaby(https://x.com/chbdi)の競技プログラミング用 C++23 ライブラ�
 - [負辺付き単一始点最短経路 (bellman_ford.hpp)](include/gwen/graph/bellman_ford.hpp)
 - [全点対最短経路 (report_and_run.hpp)](include/gwen/graph/report_and_run.hpp)
 - [Lowlink・関節点・橋・頂点二重連結成分 (lowlink.hpp)](include/gwen/graph/lowlink.hpp)
+- [強連結成分と縮約 (scc.hpp)](include/gwen/graph/scc.hpp)
+- [トポロジカルソート (topological_sort.hpp)](include/gwen/graph/topological_sort.hpp)
 - [HL分解 (hld.hpp)](include/gwen/graph/hld.hpp)
 - [全方位木 DP (rerooting.hpp)](include/gwen/graph/rerooting.hpp)
 - [重み付きUnion-Find (weighted_dsu.hpp)](include/gwen/graph/weighted_dsu.hpp)
