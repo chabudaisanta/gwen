@@ -74,8 +74,31 @@ TEST(ReportAndRunTest, ZeroWeightCyclesAndTies) {
     EXPECT_EQ(result, floyd_warshall_reference(g));
 }
 
+TEST(ReportAndRunTest, AdditionalReportPreventsSettlingALongerPath) {
+    // 0 が距離 1 の候補 3 を確定する前に、1 から候補 2 の通知を受ける必要がある。
+    DirectedGraph<i64> g(4, {{0, 1, 0}, {0, 3, 1}, {1, 0, 0}, {1, 2, 0}, {2, 3, 0}});
+    auto result = report_and_run(g);
+    ASSERT_TRUE(result.has_value());
+    EXPECT_EQ((*result)[0][3], 0);
+    EXPECT_EQ(result, floyd_warshall_reference(g));
+}
+
+TEST(ReportAndRunTest, InterleavedParallelEdgesAndSelfLoops) {
+    DirectedGraph<i64> g(4, {{0, 1, 8},
+                             {0, 2, 2},
+                             {0, 1, -3},
+                             {0, 0, 0},
+                             {0, 1, 4},
+                             {1, 2, 1},
+                             {1, 1, 2},
+                             {1, 1, 0},
+                             {2, 3, 3},
+                             {2, 1, 2},
+                             {2, 3, 2}});
+    EXPECT_EQ(report_and_run(g), (Matrix{{0, -3, -2, 0}, {inf, 0, 1, 3}, {inf, 2, 0, 2}, {inf, inf, inf, 0}}));
+}
+
 TEST(ReportAndRunTest, SparseGraphWithHighInAndOutDegreeAndParallelEdges) {
-    // N=24、変換後 K=66 なので K² < N³。次数削減と Report-and-Run の両方を通る。
     DirectedGraph<i64> g(24);
     for (i32 v = 1; v < g.size(); ++v) {
         if (v % 2 == 0) {
@@ -157,7 +180,7 @@ TEST(ReportAndRunTest, RandomGraphsAgainstFloydWarshall) {
         const i32 edge_counts[] = {n, 3 * n, n * n / 2};
         const i32 m = edge_counts[trial % 3];
         std::uniform_int_distribution<i32> vertex(0, n - 1);
-        std::uniform_int_distribution<i64> weight(0, 9);
+        std::uniform_int_distribution<i64> weight(0, trial % 2 == 0 ? 2 : 9);
         std::vector<i64> potential(n);
         for (auto& p : potential) p = weight(rng);
 

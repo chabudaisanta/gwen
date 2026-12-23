@@ -1,11 +1,11 @@
 ---
-title: 全点対最短経路 (Report-and-Run)
+title: 全点対最短経路 (Pruned Report-and-Run)
 documentation_of: //include/gwen/graph/report_and_run.hpp
 ---
 
-# 全点対最短経路 (Report-and-Run)
+# 全点対最短経路 (Pruned Report-and-Run)
 
-負の辺重みを含むグラフの全点対最短距離を求めます。論文 v1 の第 2 節と第 4.1 節に基づき、Johnson 法による再重み付けと、重み 0 の辺を使った次数削減を行います。次数削減後の頂点数を $K$ とし、$K^2 \geq N^3$ の場合は元の頂点上で Floyd–Warshall 法を使います。 [Report-and-Run: A Simple Optimal Algorithm for All-Pairs Shortest Paths in Sparse Graphs](https://arxiv.org/abs/2612.03886)
+負の辺重みを含むグラフの全点対最短距離を求めます。Pruned Report-and-Run は、最短経路の最初と最後の辺を使い、各候補の通知先を絞ります。負辺がある場合は Johnson 法で再重み付けします。 [後続論文（第 4 節・系 8）](https://arxiv.org/abs/2612.10885) · [先行論文（Report-and-Run）](https://arxiv.org/abs/2612.03886)
 
 ## **report_and_run**
 
@@ -26,6 +26,5 @@ std::optional<std::vector<std::vector<typename G::weight_type>>> report_and_run(
 
 **計算量**
 
-- 時間・空間ともに最悪 $O((N+M)^2)$。$N$ は頂点数、$M$ は辺数です。無向辺は両方向を数えます。
+- 最悪時間は $O(N(N+M))$、空間は $O(N^2+M)$。$N$ は頂点数、$M$ は辺数です。無向辺は両方向を数えます。
 - $M=O(N)$ の疎グラフでは、時間・空間ともに $O(N^2)$。
-- Floyd–Warshall 法を使う場合は、空間 $O(N^2+M)$。時間は負辺があれば Johnson 法の前処理を含めて $O(N^3+NM)$、負辺がなければ $O(N^3+M)$。
