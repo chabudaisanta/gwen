@@ -50,6 +50,20 @@ TEST(FastSetTest, Boundary) {
     EXPECT_EQ(st.prev(63), -1);
 }
 
+TEST(FastSetTest, NextAtLastBlock) {
+    for (i32 n : {4095, 4096, 4097, 262144}) {
+        FastSet st(n);
+        EXPECT_EQ(st.next(n - 1), n);
+        st.insert(0);
+        EXPECT_EQ(st.next(n - 1), n);
+        st.insert(n - 1);
+        EXPECT_EQ(st.next(n - 2), n - 1);
+        EXPECT_EQ(st.next(n - 1), n - 1);
+        st.erase(n - 1);
+        EXPECT_EQ(st.next(n - 1), n);
+    }
+}
+
 TEST(FastSetTest, Empty) {
     FastSet st(0);
     EXPECT_FALSE(st.contains(0));

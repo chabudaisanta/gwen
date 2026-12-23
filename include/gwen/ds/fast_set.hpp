@@ -24,7 +24,7 @@ public:
         if (n <= 0) return;
         i32 s = n;
         while (true) {
-            s = (s + 63) / 64;
+            s = (s - 1) / 64 + 1;
             a.push_back(std::vector<u64>(s, 0));
             if (s == 1) break;
         }
@@ -82,6 +82,7 @@ public:
         for (usize i = 0; i < a.size(); ++i) {
             usize idx = static_cast<usize>(x) / 64;
             usize bit = static_cast<usize>(x) % 64;
+            if (idx >= a[i].size()) return n;
             u64 mask = a[i][idx] >> bit;
             if (mask != 0) {
                 usize pos = idx * 64 + bit + static_cast<usize>(std::countr_zero(mask));

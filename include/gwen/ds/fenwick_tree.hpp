@@ -93,17 +93,18 @@ template <abel Abel> struct FenwickTree {
      *
      * @tparam F 判定関数の型 (S -> bool)
      * @param f 単調性を持つ判定関数 (f(sum(0, x)) がある境界まで true、以降 false となること)
-     * @return i32 条件を満たす最大の r (0 <= r <= N)
+     * @return 条件を満たす最大の r。存在しない場合は 0。
      */
     template <class F> i32 max_right(F&& f) const { return max_right_internal(Abel::e(), std::forward<F>(f)); }
 
     /**
-     * @brief f(sum(l, r)) = true となる最大の r を返す
+     * @brief 左端 l の累積値を差し引いた値に対して境界を探索する
      *
      * @tparam F 判定関数の型 (S -> bool)
      * @param l 区間の左端 (0 <= l <= N)
-     * @param f 単調性を持つ判定関数 (f(sum(l, x)) がある境界まで true、以降 false となること)
-     * @return i32 条件を満たす最大の r (0 <= r <= N)。
+     * @param f f(Abel::op(Abel::inv(sum(l)), sum(r))) が 0 <= r <= N の全域で
+     *           true から false へ単調に変化する判定関数
+     * @return 条件を満たす最大の r。存在しない場合は 0。
      */
     template <class F> i32 max_right(i32 l, F&& f) const {
         return max_right_internal(Abel::inv(sum(l)), std::forward<F>(f));
