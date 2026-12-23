@@ -34,21 +34,32 @@ inline i64 hilbert_order(i64 x, i64 y, i64 n) {
 
 /**
  * @brief Mo's algorithm (Mo法)
- * @details オフラインの区間クエリを平方分割とヒルベルト曲線を用いて $O((N+Q)\sqrt{N})$ で処理する。
+ * @details オフラインの区間クエリをヒルベルト順または左端のブロック順で処理する。
  */
 class Mo {
 private:
     i32 q = 0;
-    i32 n, bc;
+    i32 n, bc = 0;
+    i32 block_size = 0;
     std::vector<i32> L, R;
     std::vector<i64> ord;
 
 public:
     /**
-     * @brief コンストラクタ
+     * @brief ヒルベルト順でクエリを処理するように初期化する
      * @param n_ 対象となる配列の要素数 $N$
      */
     explicit Mo(i32 n_) : n(n_), bc(std::bit_ceil(static_cast<u32>(n))) {}
+
+    /**
+     * @brief 左端のブロック番号の昇順でクエリを処理するように初期化する
+     * @details 同じブロック内では、右端を偶数ブロックで昇順、奇数ブロックで降順に並べる。
+     * @param n_ 対象となる配列の要素数 $N$
+     * @param block_size_ 正のブロック幅。左端 l のブロック番号は l / block_size_
+     */
+    explicit Mo(i32 n_, i32 block_size_) : n(n_), block_size(block_size_) {
+        assert(block_size > 0);
+    }
 
     /**
      * @brief クエリを追加する
@@ -58,7 +69,13 @@ public:
     void add_query(i32 l, i32 r) {
         L.emplace_back(l);
         R.emplace_back(r);
-        ord.emplace_back(internal::hilbert_order(l, r, bc));
+        if (block_size == 0) {
+            ord.emplace_back(internal::hilbert_order(l, r, bc));
+        } else {
+            i32 block = l / block_size;
+            i32 right_order = block % 2 == 0 ? r : n - r;
+            ord.emplace_back(block * (static_cast<i64>(n) + 1) + right_order);
+        }
         q++;
     }
 

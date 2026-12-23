@@ -88,3 +88,26 @@ TEST(MoAlgorithmTest, FiveCallbackVersion) {
     EXPECT_EQ(res[0], expected_sum(5, 15));
     EXPECT_EQ(res[1], expected_sum(0, 50));
 }
+
+TEST(MoAlgorithmTest, BlockOrder) {
+    Mo mo(12, 4);
+    mo.add_query(5, 8);
+    mo.add_query(1, 7);
+    mo.add_query(4, 11);
+    mo.add_query(0, 2);
+    mo.add_query(8, 12);
+    mo.add_query(3, 4);
+    mo.add_query(12, 12);
+
+    i32 length = 0;
+    std::vector<i32> processing_order;
+    auto add = [&](i32) { ++length; };
+    auto del = [&](i32) { --length; };
+    auto get_res = [&](i32 idx) {
+        processing_order.push_back(idx);
+        return length;
+    };
+
+    EXPECT_EQ(mo.solve(add, del, get_res), (std::vector<i32>{3, 6, 7, 2, 4, 1, 0}));
+    EXPECT_EQ(processing_order, (std::vector<i32>{3, 5, 1, 2, 0, 4, 6}));
+}

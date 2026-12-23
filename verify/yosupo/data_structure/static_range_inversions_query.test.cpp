@@ -1,5 +1,7 @@
 #define PROBLEM "https://judge.yosupo.jp/problem/static_range_inversions_query"
 
+#include <algorithm>
+#include <cmath>
 #include <iostream>
 #include <vector>
 
@@ -29,7 +31,8 @@ int main() {
         if (x > comp_max) comp_max = x;
     }
 
-    Mo mo(n);
+    i32 block_size = std::max<i32>(1, n / std::max<i32>(1, static_cast<i32>(std::sqrt(q))));
+    Mo mo(n, block_size);
     for (i32 i = 0; i < q; ++i) {
         i32 l, r;
         std::cin >> l >> r;
