@@ -153,6 +153,40 @@ inline std::vector<i32> mobius_table(i32 n) {
     return mu;
 }
 
+/**
+ * @brief 正の約数を昇順に列挙します。
+ * @param n 約数を調べる値
+ * @pre `n >= 1`
+ * @return 正の約数を昇順に並べた配列
+ */
+inline std::vector<u64> divisors(u64 n) {
+    assert(n > 0);
+    std::vector<u64> result, upper;
+    for (u64 d = 1; d <= n / d; ++d) {
+        if (n % d != 0) continue;
+        result.push_back(d);
+        const u64 paired = n / d;
+        if (paired != d) upper.push_back(paired);
+    }
+    result.insert(result.end(), upper.rbegin(), upper.rend());
+    return result;
+}
+
+/**
+ * @brief 正の約数の個数を求めます。
+ * @param n 約数を調べる値
+ * @pre `n >= 1`
+ * @return 正の約数の個数
+ */
+inline u64 count_divisors(u64 n) {
+    assert(n > 0);
+    u64 count = 0;
+    for (u64 d = 1; d <= n / d; ++d) {
+        if (n % d == 0) count += (d == n / d ? 1 : 2);
+    }
+    return count;
+}
+
 namespace internal {
 inline bool miller_rabin(u64 n, const std::vector<u64>& bases) {
     if (n <= 1) return false;

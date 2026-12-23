@@ -147,3 +147,17 @@ TEST(PrimeTest, ExhaustiveCheckSmall) {
         }
     }
 }
+
+TEST(PrimeTest, Divisors) {
+    EXPECT_EQ(divisors(1), (std::vector<u64>{1}));
+    EXPECT_EQ(divisors(97), (std::vector<u64>{1, 97}));
+    EXPECT_EQ(divisors(36), (std::vector<u64>{1, 2, 3, 4, 6, 9, 12, 18, 36}));
+    EXPECT_EQ(divisors(12), (std::vector<u64>{1, 2, 3, 4, 6, 12}));
+}
+
+TEST(PrimeTest, CountDivisors) {
+    EXPECT_EQ(count_divisors(1), 1u);
+    EXPECT_EQ(count_divisors(97), 2u);
+    EXPECT_EQ(count_divisors(36), 9u);
+    EXPECT_EQ(count_divisors(12), 6u);
+}
