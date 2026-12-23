@@ -106,6 +106,8 @@ Chaby(https://x.com/chbdi)の競技プログラミング用 C++23 ライブラ�
 - [TransformableMatrix (transformable_matrix.hpp)](include/gwen/ds/transformable_matrix.hpp)
 
 ### グラフ (Graph)
+- [最大流 (max_flow.hpp)](include/gwen/graph/max_flow.hpp)
+- [燃やす埋める・纏める (project_selection.hpp)](include/gwen/graph/project_selection.hpp)
 - [グラフ基盤 (graph.hpp)](include/gwen/graph/graph.hpp)
 - [CSR形式 (csr.hpp)](include/gwen/graph/csr.hpp)
 - [エッジ (edge.hpp)](include/gwen/graph/edge.hpp)
