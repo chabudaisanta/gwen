@@ -106,6 +106,7 @@ Chaby(https://x.com/chbdi)の競技プログラミング用 C++23 ライブラ�
 - [TransformableMatrix (transformable_matrix.hpp)](include/gwen/ds/transformable_matrix.hpp)
 
 ### グラフ (Graph)
+- [オフライン動的連結性 (offline_dynamic_connectivity.hpp)](include/gwen/graph/offline_dynamic_connectivity.hpp)
 - [最大流 (max_flow.hpp)](include/gwen/graph/max_flow.hpp)
 - [燃やす埋める・纏める (project_selection.hpp)](include/gwen/graph/project_selection.hpp)
 - [グラフ基盤 (graph.hpp)](include/gwen/graph/graph.hpp)
